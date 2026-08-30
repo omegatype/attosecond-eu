@@ -23,3 +23,13 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Attribution
+
+The FibDisp card uses the software citation provided by the FibDisp GitHub repository:
+
+> D. Faccialà, C. Vozzi, G. Sansone, S. De Silvestri, M. Nisoli, and S. Stagira, *FibDisp*, computer software, https://github.com/omegatype/fibdisp-web.
+
+The **attosecond.eu** website was created by **Davide Faccialà**.
+
+Contact: [davide.facciala@cnr.it](mailto:davide.facciala@cnr.it)
