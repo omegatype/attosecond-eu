@@ -9,8 +9,10 @@ The first listed tool is **FibDisp** at:
 
 ## Files
 
-- `index.html` — portal homepage
-- `styles.css` — responsive styling
+- `index.html` — portal homepage (animated attosecond-pulse hero)
+- `contribute.html` — how to add a tool to the portal
+- `resources.html` — background concepts, data formats, teaching notes
+- `styles.css` — responsive styling, shared across all pages
 - `CNAME` — GitHub Pages custom domain (`attosecond.eu`)
 - `.nojekyll` — serve the static files directly
 

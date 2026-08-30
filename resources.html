@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Reference material and background for ultrafast and attosecond science, curated by attosecond.eu." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>Resources — attosecond.eu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=0.3" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="attosecond.eu home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 52 30" role="img">
+          <path d="M2 18 C7 18 8 18 11 17 C14 16 15 7 18 7 C21 7 22 24 25 24 C28 24 29 4 32 4 C35 4 36 21 39 21 C42 21 43 13 46 13 C48 13 49 14 50 14" />
+        </svg>
+      </span>
+      <span class="brand-name">attosecond<span class="brand-dot">.eu</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#about">About</a>
+      <a href="contribute.html">Contribute</a>
+      <a href="resources.html" aria-current="page">Resources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="section-kicker">RESOURCES</p>
+        <h1>Background for ultrafast science.</h1>
+        <p class="lead">
+          A short, curated set of reference material on the physics behind the tools. Each concept below
+          appears somewhere in the models that power the collection &#8212; most of them directly in FibDisp.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-wrap">
+        <h2>Concepts behind the tools</h2>
+        <div class="res-list">
+          <a class="res" href="#dispersion">
+            <span class="res-kind">Concept</span>
+            <h3>Dispersion &amp; GDD</h3>
+            <p>How frequency-dependent phase stretches a pulse in time, and what group-delay dispersion compensation does.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+          <a class="res" href="#kerr">
+            <span class="res-kind">Concept</span>
+            <h3>Kerr nonlinearity</h3>
+            <p>Intensity-dependent refractive index, self-phase modulation, and the spectral broadening it produces.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+          <a class="res" href="#hollow-core">
+            <span class="res-kind">Concept</span>
+            <h3>Hollow-core fibers</h3>
+            <p>Gas-filled waveguides for pulse compression and controlled nonlinear propagation.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+          <a class="res" href="#self-steepening">
+            <span class="res-kind">Concept</span>
+            <h3>Self-steepening</h3>
+            <p>How the envelope&#8217;s peak slips back relative to its edges, sharpening the trailing edge of intense pulses.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+          <a class="res" href="#hhg">
+            <span class="res-kind">Concept</span>
+            <h3>High-harmonic generation</h3>
+            <p>The strong-field process that converts intense infrared pulses into attosecond bursts of XUV light.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+          <a class="res" href="#time-bandwidth">
+            <span class="res-kind">Concept</span>
+            <h3>Time&#8211;bandwidth limit</h3>
+            <p>Why shorter pulses need broader spectra, and what &#8220;transform-limited&#8221; means in practice.</p>
+            <span class="res-more">Read more &#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-wrap">
+        <h2>In depth</h2>
+
+        <article class="concept" id="dispersion">
+          <span class="concept-tag">Concept 01</span>
+          <h3>Dispersion &amp; GDD</h3>
+          <p class="concept-sub">Why a pulse stretches in time, and how a compressor puts it back.</p>
+          <p>
+            In a dispersive medium the refractive index &#8212; and therefore the phase accumulated by light &#8212;
+            depends on frequency. Expanding the propagation constant around the carrier frequency gives a series
+            whose first meaningful term for pulse shape is the <strong>group-velocity dispersion</strong> (GVD),
+            written <code>&#946;&#8322;</code>, followed by <strong>third-order dispersion</strong> <code>&#946;&#8323;</code>.
+            The flat carrier phase and the constant group delay do not change the envelope; the curvature does.
+          </p>
+          <p>
+            A positive <code>&#946;&#8322;</code> makes the redder (lower) frequencies travel ahead of the bluer ones,
+            spreading the pulse in time and imposing a frequency sweep, or chirp, across it. The total accumulated
+            quadratic phase is the <strong>group-delay dispersion</strong> (GDD), the quantity a compressor targets.
+          </p>
+          <p>
+            Because a chirp is just spectral phase, it can in principle be undone. A pure-GDD compressor applies a
+            quadratic spectral phase of the opposite sign; if the pulse&#8217;s phase is dominated by that quadratic
+            term, the pulse recompresses toward its shortest possible duration. Any leftover cubic or higher-order
+            phase is what a simple GDD compressor cannot remove.
+          </p>
+          <div class="in-tool">
+            <strong>In FibDisp:</strong> both <code>&#946;&#8322;</code> and <code>&#946;&#8323;</code> are propagated for the
+            selected gas and capillary, the Phase Analysis tab fits the output spectral phase, and the GDD Compressor
+            Design tab both applies a manual GDD and numerically searches for the value that minimizes the compressed
+            duration. A predominantly positive output phase is compensated by a negative applied GDD, and vice versa.
+          </div>
+        </article>
+
+        <article class="concept" id="kerr">
+          <span class="concept-tag">Concept 02</span>
+          <h3>Kerr nonlinearity &amp; self-phase modulation</h3>
+          <p class="concept-sub">How an intense pulse rewrites its own spectrum.</p>
+          <p>
+            At high intensity the refractive index acquires an intensity-dependent part,
+            <code>n = n&#8320; + n&#8322;I</code>, known as the optical Kerr effect. Because the intensity of a pulse
+            varies in time, the extra index &#8212; and the phase the pulse imprints on itself &#8212; also varies in time.
+            This is <strong>self-phase modulation</strong> (SPM).
+          </p>
+          <p>
+            A time-varying phase is, by definition, an instantaneous frequency shift. The rising edge of the pulse
+            is pushed toward lower frequencies and the falling edge toward higher ones, so the pulse generates
+            <strong>new frequencies</strong> that were not present at the input. The spectrum broadens roughly in
+            proportion to the peak power and the interaction length. A convenient single-number measure of the
+            accumulated nonlinear phase is the <strong>B-integral</strong>, the peak Kerr phase integrated along
+            the fiber, expressed in radians.
+          </p>
+          <p>
+            This is the key to hollow-fiber compression: SPM manufactures the extra bandwidth, and a compressor then
+            converts that bandwidth into a shorter pulse. The nonlinear coefficient <code>&#947;</code> that sets the
+            strength of the effect scales with <code>n&#8322;</code> and the carrier frequency and inversely with the
+            effective mode area.
+          </p>
+          <div class="in-tool">
+            <strong>In FibDisp:</strong> SPM is the <code>i&#947;P&#8320;|U|&#178;U</code> term of the propagation
+            equation and can be toggled independently. The Results tab reports a spectral-broadening factor comparing
+            output and input spectral widths, so you can see directly how much new bandwidth a given pressure, energy,
+            and length produce.
+          </div>
+        </article>
+
+        <article class="concept" id="hollow-core">
+          <span class="concept-tag">Concept 03</span>
+          <h3>Gas-filled hollow-core fibers</h3>
+          <p class="concept-sub">The workhorse geometry for post-compression of energetic pulses.</p>
+          <p>
+            A hollow capillary guides an intense pulse through a controlled length of gas while keeping it confined
+            to a well-defined mode. The gas supplies the Kerr nonlinearity for spectral broadening, and its pressure
+            is a convenient knob: raising the pressure increases both the nonlinear coupling and the gas contribution
+            to dispersion, while the fundamental mode stays intact. This is the technique behind the generation of
+            few-cycle pulses from longer input pulses.
+          </p>
+          <p>
+            In the large-core limit the guided mode has a slightly reduced effective index relative to the bulk gas,
+            with a small wavelength-dependent waveguide correction set by the capillary radius. Differentiating that
+            effective index around the carrier gives the <code>&#946;&#8322;</code> and <code>&#946;&#8323;</code> the
+            model propagates, so the displayed dispersion already contains both the gas and the waveguide. The same
+            geometry also imposes a frequency-dependent propagation loss that grows rapidly as the radius shrinks.
+          </p>
+          <ul>
+            <li>Higher pressure &#8594; stronger broadening, but more dispersion to compensate afterward.</li>
+            <li>Larger radius &#8594; lower loss, but weaker intensity and less broadening for the same energy.</li>
+            <li>Longer fiber &#8594; more accumulated nonlinear phase, up to the point where loss and over-broadening dominate.</li>
+          </ul>
+          <div class="in-tool">
+            <strong>In FibDisp:</strong> Helium, Neon, Argon, Krypton, Xenon, and Nitrogen are built in, with
+            pressure, radius, length, and wavelength as inputs; the tool computes the effective mode area, the loss,
+            and the dispersion for that configuration, or lets you enter coefficients directly in Manual mode.
+          </div>
+        </article>
+
+        <article class="concept" id="self-steepening">
+          <span class="concept-tag">Concept 04</span>
+          <h3>Self-steepening</h3>
+          <p class="concept-sub">The correction that matters once a pulse gets broadband.</p>
+          <p>
+            Ordinary self-phase modulation treats the nonlinear response as the same at every frequency. For a very
+            broadband pulse that is no longer quite true: the nonlinear coupling grows slightly with frequency. The
+            leading correction is <strong>self-steepening</strong>, sometimes called the optical-shock term.
+          </p>
+          <p>
+            Its effect is that the most intense part of the pulse experiences a small intensity-dependent delay, so
+            the peak slips backward relative to the edges and the trailing side steepens &#8212; the temporal analogue
+            of a wave about to break. This asymmetry shows up as an asymmetric, blue-shifted broadening of the
+            spectrum, distinguishing self-steepening from pure SPM.
+          </p>
+          <p>
+            Numerically the steepening edge is demanding: it concentrates energy into an ever-sharper feature that
+            can outrun the resolution of the grid. Robust integration and adequate sampling in both time and
+            frequency are essential, and a sharp shock is a signal to check convergence rather than trust the first
+            result.
+          </p>
+          <div class="in-tool">
+            <strong>In FibDisp:</strong> self-steepening is a separate, toggleable term with two solvers &#8212; a fast
+            exponential scheme and an accurate adaptive Runge&#8211;Kutta scheme that subdivides the nonlinear step and
+            stops if an unreasonably fine grid would be required. It is the term most worth cross-checking for
+            convergence in strong-broadening runs.
+          </div>
+        </article>
+
+        <article class="concept" id="hhg">
+          <span class="concept-tag">Concept 05</span>
+          <h3>High-harmonic generation</h3>
+          <p class="concept-sub">From an infrared field to attosecond bursts of XUV light.</p>
+          <p>
+            High-harmonic generation (HHG) is the strongly nonlinear process that turns an intense infrared laser
+            field, focused into a gas, into coherent radiation in the extreme ultraviolet and soft-X-ray range. It is
+            the workhorse source of attosecond science.
+          </p>
+          <p>
+            Its physics is captured by the semiclassical <strong>three-step model</strong>: the strong laser field
+            distorts the atomic potential so that an electron <strong>tunnels</strong> into the continuum; the electron
+            is then <strong>accelerated</strong> by the oscillating field; and when the field reverses, it can be driven
+            back to <strong>recombine</strong> with its parent ion, releasing its accumulated kinetic energy plus the
+            ionization energy as a single high-energy photon. Because this repeats every half-cycle of the driver, the
+            emitted spectrum forms a comb of odd harmonics on a broad plateau that ends at a sharp cutoff, and in the
+            time domain the emission is a train of attosecond bursts.
+          </p>
+          <p>
+            The plateau ends at a cutoff photon energy of about <code>3.17&#8201;U&#8330; + I&#8346;</code>, where
+            <code>I&#8346;</code> is the ionization potential and <code>U&#8330;</code> the ponderomotive energy the
+            electron gains in the field. Confining efficient emission to a single half-cycle &#8212; for example with a
+            few-cycle driver &#8212; turns the cutoff into a continuum and yields an isolated attosecond pulse rather than
+            a train.
+          </p>
+          <div class="in-tool">
+            <strong>Where it fits:</strong> HHG is the downstream application that few-cycle drivers enable. FibDisp
+            addresses the stage before it &#8212; producing and compressing the intense, broadband driving pulse &#8212;
+            while HHG itself is the target physics a future tool in the collection could cover.
+          </div>
+        </article>
+
+        <article class="concept" id="time-bandwidth">
+          <span class="concept-tag">Concept 06</span>
+          <h3>The time&#8211;bandwidth limit</h3>
+          <p class="concept-sub">Why a short pulse must be a broad pulse.</p>
+          <p>
+            A pulse&#8217;s duration and its spectral width are Fourier conjugates: they cannot both be made
+            arbitrarily small. The product of the temporal and spectral widths has a lower bound that depends only on
+            the pulse shape. A pulse that reaches that bound &#8212; one whose spectral phase is flat &#8212; is called
+            <strong>transform-limited</strong> and is the shortest pulse its spectrum allows.
+          </p>
+          <p>
+            This is why broadening the spectrum is the prerequisite for shortening a pulse: more bandwidth lowers the
+            transform-limited duration. But bandwidth only sets the <em>potential</em>. A real pulse is usually longer
+            than its transform limit because it carries residual spectral phase &#8212; chirp and higher-order terms.
+            Compression is the act of flattening that phase to approach the limit the bandwidth already permits.
+          </p>
+          <p>
+            Two numbers are therefore worth separating: the transform-limited duration, which asks &#8220;how short
+            could this spectrum ever be?&#8221;, and the actual duration, which asks &#8220;how short is it right now,
+            given its phase?&#8221; The gap between them is exactly what a compressor tries to close.
+          </p>
+          <div class="in-tool">
+            <strong>In FibDisp:</strong> the tool reports the transform-limited output duration alongside the actual
+            output, so the residual-phase gap is visible at a glance, and several duration metrics (main FWHM, RMS,
+            95%-energy width) characterize how clean the compressed pulse really is.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-wrap">
+        <h2>Data &amp; formats</h2>
+        <div class="prose">
+          <p>
+            Tools on the portal aim to export results in open, well-documented formats so they can be reused in
+            your own analysis. FibDisp, for example, exports to <code>NPZ</code> and <code>CSV</code>, retaining the
+            complex temporal and spectral fields, phase, chirp, group delay, and the propagation maps &#8212; readable
+            from Python (NumPy), MATLAB, Julia, and most scientific stacks.
+          </p>
+          <p>
+            When a tool defines its own conventions for units, sign of the phase, or Fourier transform, that
+            convention is stated in the tool&#8217;s own model documentation. Always check it before comparing outputs
+            across tools.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-wrap">
+        <h2>Using the tools in teaching</h2>
+        <div class="prose">
+          <p>
+            The browser-based tools run computation locally, which makes them convenient for lectures, tutorials,
+            and lab courses: no installation, and parameters can be swept live to build intuition. Each tool&#8217;s
+            documentation page lists the assumptions and limits that matter when using it as a teaching example.
+          </p>
+          <p>
+            Have a resource, dataset, or teaching note that belongs here? See the
+            <a href="contribute.html">Contribute</a> page.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>attosecond.eu</strong></div>
+    <div>Scientific tools for the ultrafast community.</div>
+  </footer>
+</body>
+</html>

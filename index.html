@@ -4,42 +4,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="attosecond.eu — open scientific tools for ultrafast and attosecond science." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0a0f1a" />
   <title>attosecond.eu — Scientific tools for ultrafast science</title>
-  <link rel="stylesheet" href="styles.css?v=0.1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=0.3" />
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="attosecond.eu home">
+    <a class="brand" href="index.html" aria-label="attosecond.eu home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 52 30" role="img">
           <path d="M2 18 C7 18 8 18 11 17 C14 16 15 7 18 7 C21 7 22 24 25 24 C28 24 29 4 32 4 C35 4 36 21 39 21 C42 21 43 13 46 13 C48 13 49 14 50 14" />
         </svg>
       </span>
-      <span class="brand-name">attosecond.eu</span>
+      <span class="brand-name">attosecond<span class="brand-dot">.eu</span></span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="#tools">Tools</a>
       <a href="#about">About</a>
+      <a href="contribute.html">Contribute</a>
+      <a href="resources.html">Resources</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
-        <p class="eyebrow">ULTRAFAST · ATTOSECOND · OPEN SCIENCE</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>ULTRAFAST · ATTOSECOND · OPEN SCIENCE</p>
         <h1>Scientific tools,<br><span>open to the community.</span></h1>
         <p class="hero-copy">
-          A growing collection of accessible computational tools for ultrafast and attosecond science,
-          built for research, teaching, and physical exploration.
+          A growing collection of accessible computational tools for ultrafast and attosecond
+          science — built for research, teaching, and physical exploration.
         </p>
-        <a class="hero-cta" href="#tools">Explore the tools <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="field-lines"></div>
-        <div class="pulse pulse-a"></div>
-        <div class="pulse pulse-b"></div>
-        <div class="pulse pulse-c"></div>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#tools">Explore the tools <span aria-hidden="true">↓</span></a>
+          <p class="hero-scale" aria-hidden="true">1&nbsp;as&nbsp;=&nbsp;10<sup>−18</sup>&nbsp;s</p>
+        </div>
       </div>
     </section>
 
@@ -58,7 +63,7 @@
           <div class="tool-copy">
             <div class="tool-title-line">
               <h3>FibDisp</h3>
-              <span class="status-pill">Available</span>
+              <span class="status-pill"><span class="status-led"></span>Available</span>
             </div>
             <p class="tool-subtitle">Gas-filled hollow-core fiber pulse propagation</p>
             <p class="tool-description">
@@ -114,5 +119,105 @@
     <div><strong>attosecond.eu</strong></div>
     <div>Scientific tools for the ultrafast community.</div>
   </footer>
+
+  <script>
+  (function () {
+    var canvas = document.querySelector('.hero-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = Math.max(1, w * dpr);
+      canvas.height = Math.max(1, h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // An oscillating carrier under a Gaussian envelope — an attosecond pulse.
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      // On wide screens push the pulse into the right region so it sits
+      // behind empty space, not the text. On narrow screens keep it centered.
+      var cx = w > 760 ? w * 0.72 : w * 0.5;
+      var cy = h * 0.5;
+      var amp = Math.min(h * 0.30, 220);
+      var sigma = Math.min(w * 0.16, 260);
+      var carrier = 0.055;        // spatial frequency of the field oscillation
+      var phase = reduce ? 0 : t * 0.0016; // carrier-envelope phase drift
+
+      // faint envelope glow
+      var grad = ctx.createLinearGradient(cx - sigma * 2.4, 0, cx + sigma * 2.4, 0);
+      grad.addColorStop(0, 'rgba(80,170,255,0)');
+      grad.addColorStop(0.5, 'rgba(120,190,255,0.10)');
+      grad.addColorStop(1, 'rgba(80,170,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      for (var gx = 0; gx <= w; gx += 6) {
+        var ge = Math.exp(-Math.pow((gx - cx) / sigma, 2));
+        var gy = cy - ge * amp * 1.15;
+        if (gx === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+      }
+      for (var gx2 = w; gx2 >= 0; gx2 -= 6) {
+        var ge2 = Math.exp(-Math.pow((gx2 - cx) / sigma, 2));
+        ctx.lineTo(gx2, cy + ge2 * amp * 1.15);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // the oscillating field
+      function field(x) {
+        var env = Math.exp(-Math.pow((x - cx) / sigma, 2));
+        return cy - env * amp * Math.cos((x - cx) * carrier + phase);
+      }
+
+      // outer glow stroke
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(90,175,255,0.28)';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 2) {
+        var y = field(x);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // core bright stroke
+      var core = ctx.createLinearGradient(cx - sigma, 0, cx + sigma, 0);
+      core.addColorStop(0, '#5aa0ff');
+      core.addColorStop(0.5, '#bfe0ff');
+      core.addColorStop(1, '#5aa0ff');
+      ctx.strokeStyle = core;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (var x2 = 0; x2 <= w; x2 += 2) {
+        var y2 = field(x2);
+        if (x2 === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+      }
+      ctx.stroke();
+
+      // peak marker dot
+      ctx.fillStyle = 'rgba(210,235,255,0.9)';
+      ctx.beginPath();
+      ctx.arc(cx, field(cx), 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (reduce) {
+      draw(0);
+    } else {
+      var start = performance.now();
+      (function loop(now) {
+        draw(now - start);
+        requestAnimationFrame(loop);
+      })(start);
+    }
+  })();
+  </script>
 </body>
 </html>
