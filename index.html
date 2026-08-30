@@ -142,13 +142,15 @@
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
       // On wide screens push the pulse into the right region so it sits
-      // behind empty space, not the text. On narrow screens keep it centered.
-      var cx = w > 760 ? w * 0.72 : w * 0.5;
+      // behind empty space, not the text. On narrow screens center it — it
+      // then sits behind the uniform dark veil (dimmer, but visible).
+      var narrow = w <= 760;
+      var cx = narrow ? w * 0.5 : w * 0.72;
       var cy = h * 0.5;
-      var amp = Math.min(h * 0.30, 220);
-      var sigma = Math.min(w * 0.16, 260);
-      var carrier = 0.055;        // spatial frequency of the field oscillation
-      var phase = reduce ? 0 : t * 0.0016; // carrier-envelope phase drift
+      var amp = narrow ? Math.min(h * 0.34, 240) : Math.min(h * 0.30, 220);
+      var sigma = narrow ? w * 0.26 : Math.min(w * 0.16, 260);
+      var carrier = narrow ? 0.045 : 0.055; // spatial frequency of the field oscillation
+      var phase = reduce ? 0 : t * 0.0016;   // carrier-envelope phase drift
 
       // faint envelope glow
       var grad = ctx.createLinearGradient(cx - sigma * 2.4, 0, cx + sigma * 2.4, 0);

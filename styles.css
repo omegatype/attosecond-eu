@@ -553,11 +553,35 @@ a.res .res-more {
 }
 
 @media (max-width: 620px) {
-  .site-header { min-height: 60px; padding: 0 18px; }
-  .brand-name { font-size: 17px; }
-  .brand-mark { width: 36px; }
-  .site-nav { gap: 14px; }
-  .site-nav a { font-size: 13px; }
+  .site-header { min-height: 60px; padding: 0 14px; gap: 10px; }
+  .brand-name { font-size: 16px; }
+  .brand-mark { width: 32px; }
+  .brand { flex: 0 0 auto; gap: 8px; }
+  /* Let the nav scroll sideways instead of pushing links off the screen */
+  .site-nav {
+    gap: 16px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { font-size: 13px; white-space: nowrap; flex: 0 0 auto; }
+  /* Pulse is centered on phones (see hero JS). Replace the left-weighted
+     scrim with an even dark veil so the whole pulse sits behind the mask:
+     dimmer, but visible, and text keeps its contrast. */
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5,9,16,.86) 0%,
+      rgba(5,9,16,.68) 42%,
+      rgba(5,9,16,.72) 70%,
+      rgba(5,9,16,.9) 100%
+    );
+  }
   .hero { min-height: 480px; padding: 68px 20px 56px; }
   .hero h1 { font-size: clamp(40px, 12vw, 60px); }
   .hero-copy { font-size: 16px; }
